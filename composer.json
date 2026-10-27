@@ -1,0 +1,19 @@
+{
+    "name": "restaurante/pruebas-selenium",
+    "description": "Pruebas funcionales GUI para el módulo de usuarios y autenticación",
+    "license": "proprietary",
+    "type": "project",
+    "require-dev": {
+        "php-webdriver/webdriver": "^1.15",
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Pruebas\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {}
+    }
+}

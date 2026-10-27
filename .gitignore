@@ -1,0 +1,6 @@
+/vendor/
+/reports/
+/composer.phar
+/.env
+/.env.*
+!.env.example
