@@ -46,6 +46,7 @@ final class UsuariosAutenticacionTest extends PruebaSelenium
         $this->esperarUrlContiene('/mi-cuenta');
         $this->assertTrue($this->textoVisible($correo));
         $this->assertTrue($this->textoVisible('Tu cuenta'));
+        $this->assertSame('Cliente', $this->driver->findElement(WebDriverBy::cssSelector('.account small'))->getText());
     }
 
     public function testRegistroConCorreoExistenteMuestraError(): void
