@@ -3,6 +3,7 @@
 namespace Pruebas;
 
 use Facebook\WebDriver\Chrome\ChromeOptions;
+use Facebook\WebDriver\Exception\StaleElementReferenceException;
 use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Facebook\WebDriver\WebDriverBy;
@@ -88,7 +89,11 @@ abstract class PruebaSelenium extends TestCase
 
     protected function textoVisible(string $texto): bool
     {
-        return str_contains($this->driver->findElement(WebDriverBy::tagName('body'))->getText(), $texto);
+        try {
+            return str_contains($this->driver->findElement(WebDriverBy::tagName('body'))->getText(), $texto);
+        } catch (StaleElementReferenceException) {
+            return false;
+        }
     }
 
     protected function esperarTexto(string $texto): void
