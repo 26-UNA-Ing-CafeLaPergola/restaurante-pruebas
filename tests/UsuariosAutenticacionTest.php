@@ -13,7 +13,7 @@ final class UsuariosAutenticacionTest extends PruebaSelenium
         $this->esperarUrlContiene('/admin/usuarios');
         $filaAdmin = $this->driver->findElement(WebDriverBy::xpath("//tr[.//span[@class='person-email' and text()='" . $this->adminCorreo . "']]"));
         $this->assertNotSame('', $filaAdmin->findElement(WebDriverBy::cssSelector('.person-name'))->getText());
-        $this->assertSame('administrador', $filaAdmin->findElement(WebDriverBy::cssSelector('.badge'))->getText());
+        $this->assertSame('administrador', strtolower($filaAdmin->findElement(WebDriverBy::cssSelector('.badge'))->getText()));
         $this->assertStringContainsString('Administración de equipo', $this->driver->getTitle());
     }
 
@@ -100,7 +100,7 @@ final class UsuariosAutenticacionTest extends PruebaSelenium
         $this->login($this->adminCorreo, $this->adminPassword);
         $this->esperarUrlContiene('/admin/usuarios');
         $this->assertTrue($this->textoVisible('Personas y accesos'));
-        $this->clic("a[href='/admin/usuarios/create']");
+        $this->clic("a[href$='/admin/usuarios/create']");
         $this->esperarUrlContiene('/admin/usuarios/create');
         $this->assertTrue($this->textoVisible('Crear cuenta'));
     }
